@@ -1,0 +1,228 @@
+@use 'tokens' as *;
+
+// Web development page of the old site (Elementor page 75943), measured at 1440 / 1024 / 768 / 390.
+
+/* Converting Stars does not just develop websites - ... */
+.intro {
+  margin: 153px 0 134px; // + an empty 1px section under the hero
+
+  @include mobile {
+    margin: 80px 0;
+  }
+}
+
+// rocket (with the vertical line painted on it) and the title, Elementor columns 255 / 915
+.introGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 225fr) minmax(0, 885fr);
+  align-items: center;
+  column-gap: 30px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.introImg {
+  max-width: 100%;
+  height: auto;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.introTitle {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 35px;
+  letter-spacing: -0.5px;
+  color: $c-text;
+
+  @include mobile {
+    padding-top: 25px;
+    font-size: 20px;
+    line-height: 25px;
+  }
+}
+
+/* "What do we offer" and "Why us": pictures with the texts on them */
+.picture {
+  background: var(--picture-desktop) no-repeat center / cover;
+
+  @include mobile {
+    background-image: var(--picture-mobile);
+  }
+}
+
+.offer {
+  min-height: 1000px;
+
+  @include mobile {
+    min-height: 605px;
+  }
+}
+
+.whyUs {
+  min-height: 735px;
+}
+
+/* UX / UI, concept, technical support */
+.services {
+  margin: 123px 0 144px;
+
+  @include mobile {
+    margin: 80px 0;
+  }
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 490fr) minmax(0, 620fr);
+  align-items: center;
+  column-gap: 30px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.servicesMedia {
+  display: flex;
+  justify-content: center;
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+// short purple line + title and text (Elementor columns of 57px and the rest)
+.service {
+  display: grid;
+  grid-template-columns: 57px 1fr;
+
+  & + & {
+    margin-top: 58px;
+  }
+
+  > div {
+    padding-inline: 15px;
+  }
+
+  @include tablet {
+    grid-template-columns: 50px 1fr;
+  }
+
+  @media (max-width: 991px) {
+    grid-template-columns: 37px 1fr;
+  }
+
+  @include mobile {
+    grid-template-columns: 36px 1fr;
+  }
+}
+
+.serviceLine {
+  margin: 15px 0 0 13px;
+
+  @include tablet {
+    margin-left: 10px;
+  }
+
+  @media (max-width: 991px) {
+    margin-left: 4px;
+  }
+
+  @include mobile {
+    margin: 14px 0 0 3px;
+  }
+}
+
+.serviceTitle {
+  padding-top: 4px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.5px;
+  color: $c-text;
+
+  @include mobile {
+    font-size: 18px;
+    line-height: 18px;
+  }
+}
+
+.serviceText {
+  margin: 18px 0 5px;
+  font-size: 16px;
+  line-height: 22px;
+  color: #7b7b7b;
+}
+
+/* Portfolio */
+.portfolio {
+  margin-bottom: 155px;
+
+  @include mobile {
+    margin-bottom: 35px;
+  }
+}
+
+.portfolioTitle {
+  padding: 150px 0 65px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.5px;
+  text-align: center;
+  color: $c-text;
+
+  @include mobile {
+    padding: 50px 0 25px;
+  }
+}
+
+/* Do you want to grow your business? */
+.contact {
+  padding: 130px 0;
+  background: $c-light;
+
+  @include tablet {
+    padding: 75px 25px;
+  }
+
+  @include mobile {
+    padding: 50px 0;
+  }
+}
+
+.contact .contactInner {
+  padding-inline: 113px; // 98px section padding + 15px column padding of the old site
+
+  @include tablet {
+    padding-inline: $gutter;
+  }
+}
+
+.contactTitle {
+  margin-bottom: 17px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.5px;
+  text-align: center;
+  color: $c-text;
+}
+
+.contactText {
+  margin-bottom: 87px;
+  font-size: 16px;
+  line-height: 30px;
+  text-align: center;
+  color: #7b7b7b;
+
+  @include mobile {
+    margin-bottom: 27px;
+  }
+}

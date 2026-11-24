@@ -1,0 +1,389 @@
+@use 'tokens' as *;
+
+// Litho header of the old site, measured at 1440 / 1024 / 390.
+// Desktop: transparent over the hero, comes back as a white fixed bar on scroll up.
+// Tablet and mobile (≤1024): white 72px bar fixed to the top with a burger menu.
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 50;
+  padding-inline: 35px;
+}
+
+.inner {
+  @include container;
+  display: flex;
+  align-items: center;
+  height: 110px;
+}
+
+// the menu starts 332px after the logo, like the Elementor column on the old site
+.logo {
+  flex: 0 1 332px;
+  min-width: 165px;
+  display: flex;
+  align-items: center;
+}
+
+.logoLight {
+  width: 225px;
+  height: 110px;
+}
+
+.logoDark {
+  display: none;
+  width: 241px;
+  height: auto;
+}
+
+.nav {
+  > ul {
+    display: flex;
+  }
+
+  > ul > li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-inline: 18px;
+  }
+
+  > ul > li > a {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding-block: 25px;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 30px;
+    color: $c-white;
+    transition: color 0.3s ease-in-out;
+
+    &:hover {
+      color: rgba(0, 0, 0, 0.6);
+    }
+
+    &.active {
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+.flag {
+  flex-shrink: 0;
+  width: 18px;
+  height: 12px;
+}
+
+.langs > a {
+  padding-left: 5px;
+}
+
+.langsToggle {
+  display: none;
+}
+
+// dropdown with the other languages (hover on desktop)
+.langList {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 240px;
+  padding: 25px 0;
+  background: $c-white;
+  border-radius: 4px;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.1);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s;
+
+  .langs:hover &,
+  .langs:focus-within & {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  li {
+    padding: 9px 45px 9px 35px;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+    color: $c-gray;
+    transition: color 0.3s;
+
+    &:hover {
+      color: $c-text;
+    }
+  }
+}
+
+.join {
+  flex-shrink: 0;
+  margin: 0 8px 0 auto;
+  padding: 12px 28px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 1px;
+  color: #000;
+  background: $c-white;
+  border: 2px solid $c-white;
+  border-radius: 15px;
+  transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
+
+  &:hover {
+    color: $c-white;
+    background: transparent;
+  }
+}
+
+.burger {
+  display: none;
+}
+
+// Dark logo, links and button: the desktop header after scrolling, on light pages and on tablets/phones.
+@mixin dark-content {
+  .logoLight {
+    display: none;
+  }
+
+  .logoDark {
+    display: block;
+  }
+
+  .join {
+    color: $c-white;
+    background: #000;
+
+    &:hover {
+      color: #000;
+      background: $c-white;
+      border-color: #000;
+    }
+  }
+}
+
+@mixin white-bar {
+  background: $c-white;
+  @include dark-content;
+}
+
+@media (min-width: 1025px) {
+  .light {
+    @include dark-content;
+
+    .nav > ul > li > a {
+      color: #000;
+    }
+  }
+
+  .sticky {
+    @include white-bar;
+    position: fixed;
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.1);
+    transform: translateY(-100%);
+    transition: transform 0.3s ease-in-out;
+
+    .inner {
+      height: 83px;
+    }
+
+    .nav > ul > li > a {
+      color: #000;
+
+      &:hover {
+        color: rgba(0, 0, 0, 0.6);
+      }
+    }
+  }
+
+  .appear {
+    transform: none;
+  }
+}
+
+@include tablet {
+  .header {
+    @include white-bar;
+    position: sticky;
+    top: 0;
+    padding-inline: 25px;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  // scrolled down: the bar slides away, scrolling up brings it back
+  .sticky:not(.appear) {
+    transform: translateY(-100%);
+  }
+
+  .inner {
+    height: 72px;
+  }
+
+  .logo {
+    flex: none;
+  }
+
+  .logoDark {
+    width: 165px;
+  }
+
+  .join {
+    margin-right: 47px;
+  }
+
+  .burger {
+    position: relative;
+    display: block;
+    width: 22px;
+    height: 14px;
+    padding: 0;
+    background: none;
+    border: 0;
+
+    span {
+      position: absolute;
+      left: 0;
+      width: 22px;
+      height: 2px;
+      background: #020101;
+      transition: transform 0.25s, opacity 0.25s;
+
+      &:nth-child(1) {
+        top: 0;
+        left: 4px;
+        width: 14px;
+      }
+
+      &:nth-child(2),
+      &:nth-child(3) {
+        top: 6px;
+      }
+
+      &:nth-child(4) {
+        top: 12px;
+        left: 4px;
+        width: 14px;
+      }
+    }
+  }
+
+  .burgerOpen span {
+    &:nth-child(1),
+    &:nth-child(4) {
+      opacity: 0;
+    }
+
+    &:nth-child(2) {
+      transform: rotate(45deg);
+    }
+
+    &:nth-child(3) {
+      transform: rotate(-45deg);
+    }
+  }
+
+  // drop-down menu under the bar
+  .nav {
+    position: absolute;
+    inset: 72px 0 auto;
+    padding-inline: 25px;
+    background: $c-white;
+    box-shadow: 0 15px 20px rgba(0, 0, 0, 0.08);
+    display: none;
+
+    &.open {
+      display: block;
+    }
+
+    > ul {
+      flex-direction: column;
+      padding: 15px 0 25px;
+    }
+
+    > ul > li {
+      flex-wrap: wrap;
+      padding: 0;
+    }
+
+    > ul > li > a {
+      flex: 1;
+      padding: 9px 15px;
+      font-size: 15px;
+      color: #000;
+
+      &:hover {
+        color: rgba(0, 0, 0, 0.6);
+      }
+    }
+  }
+
+  .langs > a {
+    padding-left: 20px;
+  }
+
+  .langsToggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 48px;
+    margin-right: 5px;
+    padding: 0;
+    color: $c-gray;
+    background: none;
+    border: 0;
+
+    svg {
+      transition: transform 0.3s;
+    }
+
+    .langsOpen & svg {
+      transform: rotate(180deg);
+    }
+  }
+
+  .langList {
+    position: static;
+    flex-basis: 100%;
+    width: auto;
+    padding: 0 0 10px;
+    border-radius: 0;
+    box-shadow: none;
+    display: none;
+    visibility: visible;
+    opacity: 1;
+
+    .langsOpen & {
+      display: block;
+    }
+
+    li {
+      padding: 7px 15px 7px 35px;
+    }
+  }
+}
+
+@include mobile {
+  .header {
+    padding-inline: 0;
+  }
+
+  .logoDark {
+    width: 134px;
+  }
+
+  .join {
+    margin-right: 25px;
+  }
+
+  .nav {
+    padding-inline: 0;
+  }
+}

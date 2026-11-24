@@ -1,0 +1,55 @@
+@use 'tokens' as *;
+
+// Elementor popup of the old site: full-screen dark overlay that scrolls, white 790px box at the top.
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: transparent;
+  border: 0;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+  }
+
+  &[open] {
+    animation: fadeIn 0.3s ease;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.box {
+  position: relative;
+  width: 790px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: $c-white;
+  box-shadow: 2px 8px 23px 3px rgba(0, 0, 0, 0.2);
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1;
+  padding: 0;
+  line-height: 0;
+  color: $c-white; // on the purple header of the article
+  background: none;
+  border: 0;
+  transition: opacity 0.3s;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}

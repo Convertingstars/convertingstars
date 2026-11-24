@@ -1,0 +1,249 @@
+@use 'tokens' as *;
+
+.hp {
+  position: absolute;
+  left: -9999px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 30px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+.grow {
+  height: 100%;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 20px;
+  min-height: 52px;
+  font-family: var(--font-roboto), sans-serif;
+  font-size: 14px;
+  line-height: 30px;
+  color: $c-text;
+  background: $c-white;
+  border: 1px solid $c-border;
+  border-radius: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+
+  &::placeholder {
+    color: #a6a6a6;
+  }
+
+  // same as the old site (Litho theme)
+  &:focus {
+    border: 1px solid #b9b9b9;
+    outline: none;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: #e5484d;
+  }
+}
+
+.textarea {
+  min-height: 200px;
+  height: 200px;
+  resize: none;
+}
+
+.select {
+  appearance: none;
+  background: $c-white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23828282'/%3E%3C/svg%3E")
+    no-repeat right 20px center;
+}
+
+// intl-tel-input wraps the input: make it full width and keep our look
+.phone :global(.iti) {
+  width: 100%;
+}
+
+// old-site order inside the country button: flag, dial code, arrow
+.phone :global(.iti__selected-country) {
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+}
+
+.phone :global(.iti__selected-country-primary) {
+  display: contents;
+}
+
+.phone :global(.iti__selected-dial-code) {
+  order: 1;
+  margin-left: 6px;
+  font-family: var(--font-roboto), sans-serif;
+  font-size: 15px;
+  color: $c-gray;
+}
+
+.phone :global(.iti__arrow) {
+  order: 2;
+  margin: 0 6px 0 6px;
+}
+
+.error {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #e5484d;
+}
+
+.consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  align-items: start;
+  font-family: var(--font-roboto), sans-serif;
+  font-size: 13px;
+  line-height: 22px;
+  color: $c-gray;
+
+  input {
+    margin: 4px 0 0;
+    width: 13px;
+    height: 13px;
+  }
+
+  label {
+    max-width: 388px;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  .error {
+    grid-column: 2;
+    margin-top: 0;
+  }
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  text-transform: uppercase;
+  color: $c-white;
+  background: #1d232e;
+  border: 0;
+  border-radius: 15px;
+  transition: background 0.3s, opacity 0.3s;
+
+  &:hover {
+    background: #000;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}
+
+.status {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #e5484d;
+
+  &:empty {
+    display: none;
+  }
+
+  &.ok {
+    color: #2e9d5b;
+  }
+}
+
+/* consent (left column) and submit button (right column) under the fields */
+.footerRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  column-gap: 30px;
+  margin-top: 10px;
+
+  .consent {
+    padding-top: 5px;
+  }
+
+  .submit {
+    justify-self: end;
+  }
+
+  // like the old site: the button looks inactive until the terms are accepted
+  &:has(input[type='checkbox']:not(:checked)) .submit {
+    opacity: 0.6;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+    margin-top: 15px;
+
+    .consent {
+      padding-top: 0;
+
+      label {
+        max-width: 306px;
+      }
+    }
+
+    .submit {
+      justify-self: center;
+    }
+  }
+}
+
+/* Request popups ("Join"): Litho popup form, a bit more compact, Poppins inside the fields */
+.compact {
+  margin-top: 20px;
+
+  .field {
+    margin-bottom: 15px;
+  }
+
+  .input {
+    min-height: 50px;
+    padding: 9px 15px;
+    font-family: var(--font-poppins), sans-serif;
+    font-weight: 500;
+  }
+
+  .phone {
+    margin-bottom: 0;
+  }
+
+  .submit {
+    margin-top: 20px;
+    padding: 15px 60px;
+    font-size: 15px;
+    line-height: 22.5px;
+    text-transform: none;
+    background: $c-text;
+    border: 2px solid $c-text;
+
+    &:hover {
+      color: $c-text;
+      background: transparent;
+    }
+  }
+}

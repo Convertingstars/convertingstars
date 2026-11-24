@@ -1,0 +1,405 @@
+@use 'tokens' as *;
+
+// Use cases page of the old site (Elementor page 75712), measured at 1440 / 1024 / 768 / 390.
+
+// picture and text side by side, vertically centred (Elementor 50/50 columns)
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  column-gap: 30px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.media {
+  display: flex;
+  justify-content: center;
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+.title {
+  padding-bottom: 26px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.5px;
+  color: $c-text;
+
+  @include mobile {
+    font-size: 18px;
+  }
+}
+
+.titleWebmasters {
+  @include mobile {
+    font-size: 17px;
+    line-height: 20px;
+  }
+}
+
+// Elementor icon list with small round markers
+.list {
+  margin-bottom: 25px;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    font-size: 16px;
+    line-height: 22px;
+    color: $c-text;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  @include tablet {
+    margin-bottom: 30px;
+  }
+
+  @include mobile {
+    margin-bottom: 25px;
+
+    li {
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 18px;
+    }
+  }
+}
+
+.marker {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  margin: 3px 10px 0 0;
+
+  // tablets and phones: the SVG is stretched to 16px wide
+  @include tablet {
+    width: 16px;
+  }
+}
+
+/* We work with such verticals */
+.verticals {
+  margin: 101px 0 100px; // + an empty 1px section under the hero
+
+  @include mobile {
+    margin: 50px 0 100px;
+  }
+
+  .title {
+    line-height: 24px;
+
+    @include mobile {
+      font-size: 17px;
+      line-height: 17px;
+    }
+  }
+
+  .list li {
+    font-size: 15px;
+    line-height: 19px;
+
+    @include mobile {
+      font-size: 14px;
+      line-height: 18px;
+    }
+  }
+
+  @include mobile {
+    .media {
+      justify-content: flex-start;
+    }
+  }
+}
+
+.verticalsImg {
+  width: 388px;
+
+  @include mobile {
+    width: 320px;
+  }
+}
+
+.note {
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 22px;
+  letter-spacing: 0.1px;
+  color: #6f6f6f;
+
+  @include mobile {
+    font-size: 10px;
+  }
+}
+
+/* How Converting Stars works */
+.how {
+  padding: 98px 0 147px;
+  background: #241e35 url('/images/cs/2021/12/Group-35.png') no-repeat center / cover;
+}
+
+.howInner {
+  position: relative;
+}
+
+.howEyebrow {
+  margin-bottom: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 30px;
+  letter-spacing: 0.1px;
+  text-align: center;
+  color: #9fa2a7;
+}
+
+.howTitle {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0.1px;
+  text-align: center;
+  color: $c-white;
+
+  @include mobile {
+    font-size: 18px;
+    line-height: 18px;
+  }
+}
+
+// number picture + text, twice per row (Elementor columns 8% / 38.6% / 14.3% / 39.1%)
+.howRow {
+  display: grid;
+  grid-template-columns: minmax(0, 91fr) minmax(0, 440fr) minmax(0, 163fr) minmax(0, 446fr);
+  padding-top: 90px;
+
+  & + & {
+    padding-top: 60px;
+  }
+
+  > * {
+    padding-inline: $gutter;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    padding-top: 30px;
+
+    & + & {
+      padding-top: 0;
+    }
+  }
+}
+
+.howNumber img {
+  max-width: 100%;
+  height: auto;
+
+  @include mobile {
+    width: 80px;
+    max-width: none;
+    margin-inline: auto;
+  }
+}
+
+.howNumberRight img {
+  margin-left: auto;
+
+  @include mobile {
+    margin-right: auto;
+  }
+}
+
+// on phones every number but the first has 30px above it
+@include mobile {
+  .howRow:first-of-type .howNumber:first-child {
+    padding-top: 0;
+  }
+
+  .howNumber {
+    padding-top: 30px;
+  }
+}
+
+.howText {
+  margin-bottom: 5px;
+  font-size: 16px;
+  line-height: 22px;
+  color: $c-white;
+
+  @include mobile {
+    font-size: 14px;
+    line-height: 1.3;
+    text-align: center;
+  }
+}
+
+.decor {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.decor1 {
+  left: 175px;
+  top: -131px;
+
+  @include mobile {
+    display: block;
+    left: 23px;
+    top: -117px;
+    width: 43px;
+    height: auto;
+  }
+}
+
+.decor2 {
+  left: 1056px;
+  top: -24px;
+  width: 82px;
+  height: auto;
+}
+
+.decor3 {
+  left: -175px;
+  top: 76px;
+}
+
+.decor4 {
+  left: 1207px;
+  top: 475px;
+}
+
+.decor5 {
+  left: -87px;
+  top: 539px;
+}
+
+/* Advantages for advertisers / webmasters */
+.advantages {
+  margin-bottom: 100px;
+}
+
+.advImg {
+  display: block;
+}
+
+@include mobile {
+  .advertisers {
+    margin-bottom: 30px;
+  }
+
+  .webmasters {
+    margin-bottom: 0;
+
+    // the picture comes first and fills the phone screen
+    .media {
+      order: -1;
+      margin-inline: -$gutter;
+
+      img {
+        width: 100%;
+      }
+    }
+  }
+}
+
+/* Supported traffic sources: a picture with the labels on it */
+.traffic {
+  position: relative;
+  z-index: 2;
+  min-height: 1000px;
+  background: var(--traffic-desktop) no-repeat center / cover;
+
+  @include mobile {
+    min-height: 725px;
+    margin-top: 70px;
+    background-image: var(--traffic-mobile);
+  }
+}
+
+/* The best traffic for advertisers ... Start now */
+.cta {
+  position: relative;
+  z-index: 1;
+  margin-top: -125px; // the cat of the picture above stands on this grey block
+  padding: 180px 0 150px;
+  text-align: center;
+  background: $c-light;
+
+  @include mobile {
+    margin-top: 0;
+    padding: 80px 0;
+  }
+}
+
+.ctaTitle {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 44px;
+  letter-spacing: -0.5px;
+  color: $c-text;
+
+  @include mobile {
+    font-size: 16px;
+    line-height: 27px;
+  }
+}
+
+.ctaAction {
+  padding-top: 36px;
+}
+
+.ctaButton {
+  padding: 12px 42px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: $c-white;
+  background: #000;
+  border: 2px solid #000;
+  border-radius: 15px;
+  transition: background 0.3s, color 0.3s;
+
+  &:hover {
+    color: #000;
+    background: $c-white;
+  }
+}
+
+/* Tools we use */
+.tools {
+  margin-bottom: 155px;
+
+  @include mobile {
+    margin-bottom: 15px;
+  }
+}
+
+.toolsTitle {
+  padding: 150px 0 65px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.5px;
+  text-align: center;
+  color: $c-text;
+
+  @include mobile {
+    padding: 80px 0 25px;
+  }
+}

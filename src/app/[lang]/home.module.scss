@@ -1,0 +1,811 @@
+@use 'tokens' as *;
+
+// Home page of the old site, measured at 1440 / 1024 / 768 / 390 (Elementor + Litho).
+/* Global network */
+.about {
+  margin-top: 132px; // + two 1px empty sections under the hero on the old site
+
+  @include mobile {
+    margin-top: 50px;
+  }
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 30px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 30px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 30px;
+  color: $c-gray;
+
+  @include mobile {
+    margin-bottom: 5px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+
+.aboutTitle {
+  padding-bottom: 42px;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: $c-text;
+
+  @include tablet {
+    padding-bottom: 40px;
+    line-height: 1.3;
+  }
+
+  @media (max-width: 991px) {
+    padding-bottom: 36px;
+    line-height: 1.2;
+  }
+
+  @include mobile {
+    padding-bottom: 5px;
+    font-size: 20px;
+    line-height: 1.35;
+  }
+}
+
+.aboutBody {
+  max-width: 88%;
+  font-family: var(--font-roboto);
+  font-size: 16px;
+  line-height: 22px;
+  color: $c-gray;
+
+  p {
+    margin-bottom: 5px;
+  }
+
+  @include tablet {
+    max-width: none;
+  }
+
+  @include mobile {
+    font-size: 14px;
+  }
+}
+
+.aboutImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* We work with such verticals */
+.verticals {
+  margin-top: 1px; // empty 1px section above on the old site
+  padding: 150px 0 100px;
+  background: #1f2531 url('/images/cs/2022/08/Group-80318-2.png') no-repeat left bottom / cover;
+
+  @include mobile {
+    padding: 50px 0;
+    background-size: contain;
+  }
+}
+
+.verticalsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  column-gap: 30px;
+
+  // phones: text first, the rocket under the list
+  @include mobile {
+    grid-template-columns: 1fr;
+
+    > :first-child {
+      order: 2;
+    }
+  }
+}
+
+.rocket {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.verticalsTitle {
+  margin-bottom: 50px;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -2px;
+  color: $c-white;
+
+  @include tablet {
+    font-size: 30px;
+  }
+
+  @include mobile {
+    margin-bottom: 40px;
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: 0;
+  }
+}
+
+.verticalsLists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 10px;
+
+  ul {
+    display: grid;
+    gap: 40px;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 30px;
+    text-transform: uppercase;
+    color: $c-white;
+  }
+
+  img {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+}
+
+/* AFFILIATE PLATFORM / Additional Capabilities: 8 tiles */
+.caps {
+  padding: 130px 0;
+  background: $c-light;
+
+  @include tablet {
+    padding: 75px 0;
+  }
+
+  @include mobile {
+    padding: 50px 0;
+  }
+}
+
+.capsHeading {
+  margin-bottom: 84px;
+  text-align: center;
+
+  @include tablet {
+    margin-bottom: 59px;
+  }
+
+  @media (max-width: 991px) {
+    margin-bottom: 54px;
+  }
+
+  @include mobile {
+    margin-bottom: 33px;
+  }
+}
+
+.capsEyebrow {
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: 1px;
+  color: #939393;
+
+  @include mobile {
+    margin-bottom: 0;
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+
+.capsTitle {
+  width: 80%;
+  margin-inline: auto;
+  font-size: 39.9px;
+  font-weight: 600;
+  line-height: 47.6px;
+  letter-spacing: -2px;
+  color: $c-text;
+
+  @include tablet {
+    width: auto;
+    font-size: 37.05px;
+    line-height: 44.2px;
+  }
+
+  @media (max-width: 991px) {
+    font-size: 34.2px;
+    line-height: 40.8px;
+  }
+
+  @include mobile {
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: 0;
+  }
+}
+
+// Litho portfolio grid: 4 / 3 / 2 columns, the gap is padding inside every tile
+.capsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: $container + 2 * $gutter; // tiles span the whole 1170px section
+  margin-inline: auto;
+  text-align: center;
+
+  li {
+    padding: 20px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 19px;
+  }
+
+  h3 {
+    margin-bottom: 21px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 30px;
+    color: $c-text;
+  }
+
+  @include tablet {
+    grid-template-columns: repeat(3, 1fr);
+
+    li {
+      padding: 15px;
+    }
+
+    img {
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      margin-bottom: 20px;
+    }
+  }
+
+  @media (max-width: 991px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mobile {
+    li {
+      padding: 8px;
+    }
+
+    img {
+      margin-bottom: 15px;
+    }
+
+    h3 {
+      margin-bottom: 15px;
+      font-size: 13px;
+      line-height: 20px;
+    }
+  }
+}
+
+/* How does it work? */
+.how {
+  padding: 130px 0;
+  background: #1f2531 url('/images/cs/2022/01/1920x1010-1-1.png') no-repeat center / cover;
+
+  // Litho parallax on desktop: the picture stays fixed while the page scrolls
+  @media (min-width: 1025px) and (hover: hover) {
+    background-attachment: fixed;
+  }
+
+  @include tablet {
+    padding: 75px 25px;
+  }
+
+  @include mobile {
+    padding: 50px 0;
+  }
+}
+
+.howHeading {
+  margin-bottom: 103px; // 40px under the title + 63px under the heading block (no margin collapsing on the old site)
+  text-align: center;
+
+  @include tablet {
+    margin-bottom: 97px;
+  }
+
+  @media (max-width: 991px) {
+    margin-bottom: 94px;
+  }
+
+  @include mobile {
+    margin-bottom: 52px;
+  }
+}
+
+.howEyebrow {
+  margin-bottom: 20px;
+  font-size: 16px;
+  line-height: 30px;
+  color: rgba(255, 255, 255, 0.6);
+
+  @include mobile {
+    line-height: 28px;
+  }
+}
+
+.howTitle {
+  font-size: 32.2px;
+  font-weight: 500;
+  line-height: 42px;
+  letter-spacing: -0.5px;
+  color: $c-white;
+
+  @include tablet {
+    font-size: 29.9px;
+    line-height: 39px;
+  }
+
+  @media (max-width: 991px) {
+    font-size: 27.6px;
+    line-height: 36px;
+  }
+
+  @include mobile {
+    font-size: 25.3px;
+    line-height: 33px;
+  }
+}
+
+// three cards of different width, as the Elementor columns
+.howGrid {
+  display: grid;
+  grid-template-columns: 337fr 376fr 359fr;
+  column-gap: 30px;
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+
+    > :last-child {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc(50% - 15px);
+    }
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 15px;
+
+    > :last-child {
+      width: auto;
+    }
+  }
+}
+
+.howCard {
+  padding: 42px;
+  border-radius: 4px;
+  transition: background 0.4s;
+
+  h3 {
+    margin-bottom: 5px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 30px;
+    color: $c-white;
+    transition: color 0.4s ease-in-out;
+  }
+
+  p {
+    margin-bottom: 5px;
+    font-family: var(--font-roboto);
+    font-size: 16px;
+    line-height: 22px;
+    color: rgba(255, 255, 255, 0.6);
+    transition: color 0.4s ease-in-out;
+  }
+
+  &:hover {
+    background: $c-white;
+
+    h3 {
+      color: $c-text;
+    }
+
+    p {
+      color: rgba(35, 35, 35, 0.6);
+    }
+
+    .howIcon {
+      filter: invert(1); // white icon turns black, like on the old site
+    }
+  }
+
+  @include tablet {
+    padding: 33px;
+  }
+
+  @media (max-width: 991px) {
+    padding: 30px;
+  }
+
+  // phones: centred, the Elementor boxes have slightly different paddings
+  @include mobile {
+    padding: 30px 20px 20px;
+    text-align: center;
+
+    &:first-child {
+      padding: 38px 27px 27px;
+    }
+  }
+}
+
+// white SVG icon, inverted to black on hover
+.howIcon {
+  display: block;
+  width: 35px;
+  height: 35px;
+  margin-bottom: 10px;
+  transition: filter 0.4s ease-in-out;
+
+  @include mobile {
+    margin-inline: auto;
+  }
+}
+
+/* We provide opportunities for long-term development / partnership / business */
+.rotator {
+  padding: 160px 0;
+  text-align: center;
+  background: url('/images/cs/2021/07/home-branding-agency-bg-img-02.png') no-repeat center;
+
+  h2 {
+    font-weight: 400;
+  }
+
+  @include tablet {
+    padding: 95px 0;
+  }
+
+  @include mobile {
+    padding: 30px 0 19px;
+    background: none;
+  }
+}
+
+.rotatorLead {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 32.2px;
+  font-weight: 300;
+  line-height: 42px;
+  letter-spacing: -2px;
+  color: $c-text;
+
+  @include tablet {
+    font-size: 29.9px;
+    line-height: 39px;
+    letter-spacing: -1px;
+  }
+
+  @media (max-width: 991px) {
+    font-size: 27.6px;
+    line-height: 36px;
+  }
+
+  @include mobile {
+    margin-bottom: 0;
+    font-size: 18px;
+    line-height: 33px;
+  }
+}
+
+.rotatorWord {
+  display: block;
+  padding-bottom: 25px;
+  font-size: 130px;
+  font-weight: 600;
+  line-height: 120px;
+  letter-spacing: -5px;
+  color: $c-text;
+
+  @include tablet {
+    font-size: 90px;
+    line-height: 85px;
+  }
+
+  @include mobile {
+    margin-top: 10px;
+    font-size: 30px;
+    line-height: 30px;
+    letter-spacing: -3px;
+  }
+}
+
+/* Flip cards */
+.roles {
+  padding: 160px 0;
+  background: #1f2531 url('/images/cs/2022/01/1920x1010-2.png') no-repeat center / cover;
+
+  @include tablet {
+    padding: 95px 25px;
+  }
+
+  @include mobile {
+    padding: 50px 0;
+  }
+}
+
+.rolesGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+
+  // the Elementor columns keep some space under the cards on tablets and phones
+  @include tablet {
+    padding-bottom: 30px;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding-bottom: 15px;
+  }
+}
+
+/* For Webmasters / For Partners */
+.webmasters,
+.partners {
+  margin-top: 1px; // empty 1px sections (anchors) above them on the old site
+}
+
+.webmasters {
+  padding: 130px 0;
+
+  @include tablet {
+    padding: 75px 25px;
+  }
+
+  @include mobile {
+    padding: 50px 0 20px;
+  }
+}
+
+.partners {
+  @include tablet {
+    padding: 75px 25px;
+  }
+
+  @include mobile {
+    padding: 20px 0;
+  }
+}
+
+.audienceRow {
+  display: grid;
+  grid-template-columns: 555fr 585fr;
+  align-items: center;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.partners .audienceRow {
+  grid-template-columns: 585fr 555fr;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.audienceMedia img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.audienceMedia img {
+  width: 100%;
+
+  // tablets: the picture keeps its natural 800px width (smaller screens: full width)
+  @include tablet {
+    width: 800px;
+  }
+}
+
+.partners .audienceMedia img {
+  margin-left: auto;
+
+  @include tablet {
+    margin-left: 0;
+  }
+}
+
+.audienceMedia {
+  @include tablet {
+    margin-bottom: 50px;
+  }
+
+  @include mobile {
+    margin-bottom: 0;
+  }
+}
+
+.partners .audienceMedia {
+  @include mobile {
+    margin-top: 23px;
+  }
+}
+
+// the text column is 454px wide, at the right of the picture (webmasters) or the left (partners)
+.audienceText {
+  width: 454px;
+  max-width: 100%;
+}
+
+.webmasters .audienceText {
+  justify-self: end;
+  margin-right: 4px;
+
+  @include tablet {
+    justify-self: stretch;
+    width: auto;
+    margin: 0;
+  }
+}
+
+.partners .audienceText {
+  @include tablet {
+    width: auto;
+  }
+}
+
+.audienceTitle {
+  margin-bottom: 25px;
+  font-size: 32.2px;
+  font-weight: 500;
+  line-height: 42px;
+  letter-spacing: -0.5px;
+  color: $c-text;
+
+  @include tablet {
+    margin-bottom: 15px;
+    font-size: 29.9px;
+    line-height: 39px;
+  }
+
+  @media (max-width: 991px) {
+    font-size: 27.6px;
+    line-height: 36px;
+  }
+
+  @include mobile {
+    margin-bottom: 12px;
+    font-size: 25.3px;
+    line-height: 33px;
+  }
+}
+
+.list {
+  margin-bottom: 42px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 15px;
+    line-height: 30px;
+    color: $c-text;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  @include tablet {
+    margin-bottom: 30px;
+
+    li {
+      gap: 7px;
+    }
+  }
+
+  @include mobile {
+    margin-bottom: 13px;
+
+    li {
+      gap: 12px;
+      min-height: 30px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 18px;
+    }
+  }
+}
+
+.arrow {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-right: 5px;
+  color: #0038e3;
+
+  @include mobile {
+    margin-right: 0;
+  }
+}
+
+/* Get in touch with us */
+.contact {
+  margin-top: 1px;
+  padding: 130px 0;
+
+  @include tablet {
+    padding: 75px 25px;
+  }
+
+  @include mobile {
+    padding: 50px 0;
+  }
+}
+
+.contact .contactInner {
+  padding-inline: 113px; // 98px section padding + 15px column padding of the old site
+
+  @include tablet {
+    padding-inline: $gutter;
+  }
+}
+
+.contactTitle {
+  margin-bottom: 94px;
+  text-align: center;
+  font-size: 39.9px;
+  font-weight: 600;
+  line-height: 47.6px;
+  letter-spacing: -0.5px;
+  color: $c-text;
+
+  @include tablet {
+    margin-bottom: 51px;
+    font-size: 37.05px;
+    line-height: 44.2px;
+  }
+
+  @media (max-width: 991px) {
+    font-size: 34.2px;
+    line-height: 40.8px;
+  }
+
+  @include mobile {
+    margin-bottom: 8px;
+    font-size: 22px;
+    line-height: 37.4px;
+  }
+}

@@ -1,0 +1,100 @@
+@use 'tokens' as *;
+
+// Footer of the old site (Elementor template 18470), measured at 1440 / 1024 / 768 / 390.
+.footer {
+  font-size: 14px;
+  line-height: 30px;
+  color: $c-white;
+  background: $c-footer;
+}
+
+.inner {
+  @include container;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 30px;
+  padding-top: 60px;
+
+  @include mobile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0;
+    padding-top: 40px;
+  }
+}
+
+.about {
+  @include mobile {
+    grid-column: 1 / -1;
+    margin-bottom: 20px;
+  }
+
+  p {
+    margin-bottom: 5px;
+    letter-spacing: 0.8px;
+  }
+}
+
+.logo {
+  display: block;
+  width: 80%;
+  margin-bottom: 25px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.col ul {
+  margin: 35px 0 60px;
+
+  @include tablet {
+    margin-top: 45px;
+  }
+
+  a {
+    display: block;
+    padding-block: 10px;
+    line-height: 20px;
+  }
+}
+
+.office {
+  @include mobile {
+    grid-column: 1 / -1;
+  }
+
+  address {
+    padding-top: 35px;
+    font-style: normal;
+  }
+
+  p {
+    margin-bottom: 5px;
+  }
+
+  .email {
+    padding-block: 10px;
+
+    a {
+      text-decoration: underline;
+    }
+  }
+}
+
+.bottom {
+  display: flow-root; // keep the text margins inside
+  max-width: $container + 2 * $gutter;
+  margin-inline: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.17); // #FFFFFF2B
+
+  p {
+    margin: 23px 0 20px;
+    padding-inline: $gutter;
+    font-weight: 200;
+    text-align: center;
+  }
+}

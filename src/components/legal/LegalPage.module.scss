@@ -1,0 +1,88 @@
+@use 'tokens' as *;
+
+// Litho page title: light grey band, the transparent header (dark version) sits on top of it on desktop.
+.band {
+  padding: 193px 0 89px; // 110px header + 83px
+  background: #f7f7f7;
+
+  @include tablet {
+    padding-top: 83px; // the header is above the band here
+  }
+
+  @media (max-width: 991px) {
+    padding-bottom: 99px;
+  }
+
+  @include mobile {
+    padding: 71px 0 81px;
+  }
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: $c-text;
+}
+
+.body {
+  padding-top: 70px;
+  padding-bottom: 160px;
+
+  // tablets: the old text column was narrower (880px at 1024, 640px at 768)
+  @include tablet {
+    max-width: 880px + 2 * $gutter;
+    padding-block: 95px;
+  }
+
+  @media (max-width: 991px) {
+    max-width: 640px + 2 * $gutter;
+  }
+
+  @include mobile {
+    max-width: none;
+    padding-block: 50px;
+  }
+}
+
+.text {
+  display: flow-root; // like the Elementor widget: the margin of the last paragraph stays inside
+  font-size: 16px;
+  line-height: 22px;
+  color: $c-text;
+
+  p {
+    margin-bottom: var(--p-gap);
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  a {
+    color: #000;
+  }
+
+  ul {
+    margin-bottom: 25px;
+    padding-left: 18px;
+    list-style: disc;
+  }
+}
+
+.table {
+  display: block;
+  clear: both;
+  max-width: 100%;
+  height: auto;
+  margin-top: 13px;
+}
+
+.after {
+  margin-top: 25px;
+
+  // the second text block of the cookie policy was set in a larger size on the old site
+  font-size: 18px;
+  line-height: 30px;
+}

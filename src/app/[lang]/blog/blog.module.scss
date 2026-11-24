@@ -1,0 +1,209 @@
+@use 'tokens' as *;
+
+// Blog page of the old site (Elementor page 75859) and its article popups, measured at 1440 / 1024 / 768 / 390.
+
+.articles {
+  margin: 200px 0;
+
+  @include mobile {
+    margin: 50px 0 0;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  column-gap: 30px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* "THE LATEST" article */
+.latest {
+  @include mobile {
+    margin-bottom: 30px;
+  }
+}
+
+.eyebrow {
+  margin-top: 23px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: #7a52c7;
+}
+
+.latestTitle {
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.5px;
+  color: $c-text;
+}
+
+/* the other three articles */
+.list2 {
+  display: grid;
+  gap: 15px;
+
+  @include mobile {
+    margin-bottom: 150px;
+  }
+}
+
+// picture column 193px of 555 (Elementor 35% / 65%)
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 193fr) minmax(0, 362fr);
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cardImage img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.cardText {
+  padding-inline: 15px;
+
+  @include mobile {
+    margin-top: 20px;
+    padding-inline: 0;
+  }
+}
+
+.cardTitle {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: -0.5px;
+  color: $c-text;
+}
+
+.excerpt {
+  margin: 13px 0 5px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #6e6e6e;
+}
+
+/* Article popup */
+.articleHeader {
+  padding: 72px 30px 72px 95px; // 80px section + 15px column padding of the old popup
+  background: #7b75ec repeat 0 0;
+
+  @include mobile {
+    padding-left: 45px;
+  }
+}
+
+.articleTitle {
+  max-width: 680px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: $c-white;
+}
+
+.articleBody {
+  display: flow-root; // keeps the bottom margin of the last block inside the white box
+  padding-inline: 15px;
+}
+
+// Elementor widget: 80px side padding, its own top / bottom padding (CSS variables from the page)
+.block {
+  display: flow-root; // Elementor widgets never collapse margins
+  padding: var(--top) 80px var(--bottom);
+
+  // phones: the old popup kept 80px on both sides (a 200px text column); 30px reads much better
+  @include mobile {
+    padding-inline: 30px;
+  }
+}
+
+.text {
+  margin-bottom: 5px;
+  font-size: 16px;
+  line-height: 22px;
+  color: $c-text;
+}
+
+.subtitle {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: #7a75ed;
+}
+
+.list {
+  margin-bottom: 25px;
+}
+
+.list li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 5px;
+  font-size: 16px;
+  line-height: 22px;
+  color: $c-text;
+
+  @include mobile {
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+
+.marker {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  margin: 7px 10px 0 0;
+
+  @include mobile {
+    margin-top: 3px;
+  }
+}
+
+.quote {
+  margin: var(--top) 80px var(--bottom);
+  padding: 20px 45px;
+  background: #eaeaf6;
+
+  p {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22px;
+    letter-spacing: -0.5px;
+    color: #7a75ed;
+  }
+
+  @include mobile {
+    margin-inline: 30px;
+    padding-inline: 25px;
+  }
+}
+
+.numbered {
+  margin-bottom: 0; // plain text in the old text editor, no paragraph margin
+}
+
+.number {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 27px;
+  color: #7a75ed;
+}

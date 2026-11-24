@@ -1,0 +1,66 @@
+@use 'tokens' as *;
+
+.dialog {
+  width: min(640px, calc(100vw - 30px));
+  max-height: calc(100dvh - 30px);
+  padding: 0;
+  border: 0;
+  background: $c-white;
+  box-shadow: 2px 8px 23px 3px rgba(0, 0, 0, 0.2);
+  overflow: auto;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+  }
+}
+
+.body {
+  position: relative;
+  padding: 30px 45px;
+
+  @include mobile {
+    padding: 50px 20px 30px;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 3px;
+  background: none;
+  border: 0;
+  color: $c-gray;
+  line-height: 0;
+
+  &:hover {
+    color: $c-text;
+  }
+}
+
+.title {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 30px;
+  letter-spacing: -0.5px;
+  color: $c-text;
+
+  @include mobile {
+    font-size: 26px;
+  }
+}
+
+.text {
+  margin: 20px 0 5px;
+  text-align: center;
+  font-family: var(--font-roboto), sans-serif;
+  font-size: 16px;
+  line-height: 30px;
+  color: #666;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+}

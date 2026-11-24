@@ -1,0 +1,57 @@
+@use 'tokens' as *;
+
+// Hero: one picture with the title painted on it
+.hero {
+  position: relative;
+  height: 100vh;
+  background: #1f2531;
+
+  @media (max-width: 991px) {
+    height: min(100vh, 700px);
+  }
+
+  // phones: just the picture, full width (under an empty 1px section)
+  @include mobile {
+    margin-top: 1px;
+    height: auto;
+    aspect-ratio: 1920 / 1080;
+  }
+}
+
+.img {
+  object-fit: cover;
+}
+
+.scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 36px;
+  translate: -50% 0;
+  padding: 0;
+  color: $c-white;
+  line-height: 0;
+  background: none;
+  border: 0;
+  animation: scrollBounce 2s infinite;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+@keyframes scrollBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+
+.hideOnMobile {
+  @include mobile {
+    display: none;
+  }
+}
