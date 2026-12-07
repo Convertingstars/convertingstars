@@ -1,6 +1,6 @@
-# cpa-stars.com — Next.js
+# convertingstars.com — Next.js
 
-The CPA Stars website, rebuilt from WordPress (Litho theme + Elementor Pro) as a clean Next.js 16 app. The design follows the old site; nothing from Elementor is used. URLs and SEO tags are kept. Hosted on Vercel.
+The Converting Stars website (EN / DE / IT), rebuilt from WordPress (Litho theme + Elementor, TranslatePress) as a clean Next.js 16 app. The design follows the old site; nothing from Elementor is used. URLs and SEO tags are kept. Hosted on Vercel.
 
 ## Run locally
 
@@ -28,10 +28,10 @@ pnpm dev                     # http://localhost:3000
 
 ## Forms
 
-All forms post to `/api/forms/` and send an email to `ADMIN_EMAIL` (info@cpa-stars.com, as on WordPress), via SMTP or Gmail OAuth — see `.env.example`.
+All forms post to `/api/forms/` and send an email to `ADMIN_EMAIL` through the Brevo API — see `.env.example`.
 The build does not need these variables; without them the site works, the forms answer with an error and the server logs a `[forms] … will NOT be sent` warning at start.
 
-Before switching the domain: add `include:_spf.google.com` to the SPF record of cpa-stars.com if the mail is sent through Google (today SPF only lists Hostinger).
+convertingstars.com has to be authenticated in Brevo (brevo-code TXT, DKIM CNAMEs, DMARC in the Cloudflare DNS, "DNS only").
 
 ## Deploy (Vercel)
 
